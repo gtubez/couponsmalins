@@ -3,6 +3,7 @@
 <head>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5100145299406217" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-5100145299406217">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -566,7 +567,8 @@ footer p{max-width:75ch}
 <footer><div class="garland" aria-hidden="true"></div><div class="wrap">
   <p><b>🎄 Joyeuses fêtes ! Coupons Malins — prototype.</b> Coupons relevés le 19 décembre 2026 (164 nouveaux coupons du jour, dont 5 ajoutés ce soir vers 20 h 55 ; 191 offres en cours, 58 codes à copier) et 8 bons plans revérifiés à 19 h 10 (soldes d'hiver Steam relevées à 14 h 05), chacun avec ses conditions et son prix relevé. Les prix des bons plans peuvent changer à tout moment chez le marchand : le prix affiché sur sa fiche au moment de la commande fait foi. Les enseignes peuvent modifier ou retirer une offre à tout moment : la date d'expiration et les conditions affichées sur le site marchand font foi.</p>
   <p>Les emplacements marqués « Publicité » (sous l'en-tête, entre les sections, dans la liste des coupons et en pied de page) sont préparés pour Google AdSense : c'est ce qui financera le site une fois public, sans jamais faire payer les coupons. Tant que l'inscription AdSense n'est pas terminée, aucune publicité Google ne s'affiche et aucune fausse publicité n'est montrée à la place.</p>
-  <p>Les gros boutons mènent sur le site officiel du marchand. Quand les programmes partenaires (Awin, Effiliation, Amazon Partenaires…) seront actifs, certains de ces liens pourront devenir des liens partenaires : si vous achetez après un clic, nous pourrons toucher une commission, sans coût supplémentaire pour vous.</p>
+  <p>Les gros boutons mènent sur le site officiel du marchand. Amazon Partenaires est actif : les liens vers Amazon sont des liens partenaires, et si vous achetez après un clic, nous pouvons toucher une commission, sans coût supplémentaire pour vous. Awin et Effiliation/Effinity sont en examen : quand ces programmes seront actifs, certains autres liens pourront aussi devenir des liens partenaires.</p>
+  <p><b>En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</b></p>
   <p><b>Application gratuite :</b> Coupons Malins s'installe sur l'écran d'accueil (Android et iPhone) depuis la section « L'application Coupons Malins, gratuite » ci-dessus, sans compte et sans abonnement. Aucune notification push n'est envoyée pour l'instant.</p>
   <p>Les noms des enseignes appartiennent à leurs propriétaires. Site indépendant, ni approuvé ni sponsorisé par les marques citées.</p>
 </div></footer>
@@ -668,15 +670,15 @@ var OFFERS = [
  {shop:"Amazon",cat:"Marketplaces",remise:"5 €",type:"Code promo",title:"5 € offerts sur Amazon.fr",
   cond:"Produits concernés : articles vendus et expédiés par Amazon (pas les vendeurs marketplace), dès 25 € d'achat, une fois par client, jusqu'au 29 décembre. Vérifie que la remise de 5 € apparaît au paiement.",
   code:"AIT5",exp:"2026-12-29",checked:"19 déc. 2026",isNew:true,
-  src:"LeBonPromo",url:"https://lebonpromo.coupons/evenement/cyber-monday"},
+  src:"LeBonPromo",url:"https://lebonpromo.coupons/evenement/cyber-monday",link:"https://www.amazon.fr/?tag=couponsmalins-21"},
  {shop:"Amazon",cat:"Marketplaces",remise:"10 €",type:"Sans code",title:"10 € sur ta première commande via l'application Amazon",
   cond:"Dès 25 € d'achat, une seule fois, sur un compte n'ayant jamais commandé depuis l'application.",
   code:null,exp:null,checked:"18 déc. 2026",isNew:false,
-  src:"CodesPromoPlus",url:"https://codespromoplus.fr/code-promo/amazon"},
+  src:"CodesPromoPlus",url:"https://www.amazon.fr/?tag=couponsmalins-21",link:"https://www.amazon.fr/?tag=couponsmalins-21"},
  {shop:"Amazon",cat:"Marketplaces",remise:"-10 %",type:"Sans code",title:"Amazon Haul : -10 % dès 5 articles (-5 % dès 4)",
   cond:"Remise automatique dans le panier Amazon Haul, sans code à saisir.",
   code:null,exp:null,checked:"18 déc. 2026",isNew:false,
-  src:"CodesPromoPlus",url:"https://codespromoplus.fr/code-promo/amazon"},
+  src:"CodesPromoPlus",url:"https://www.amazon.fr/?tag=couponsmalins-21",link:"https://www.amazon.fr/?tag=couponsmalins-21"},
  {shop:"AliExpress",cat:"Marketplaces",remise:"2 €",type:"Code promo",title:"2 € de remise dès 28 € d'achat",
   cond:"Code plateforme AliExpress valable en France. Un seul code par commande, cumulable avec les coupons de boutique éligibles.",
   code:"IFPP41DP",exp:"2026-12-31",checked:"19 déc. 2026",isNew:true,
@@ -1634,14 +1636,14 @@ function expLabel(o){
   return "Expire le "+date+" (dans "+n+" jours)";
 }
 /* Pages officielles des marchands : le gros bouton va toujours chez le
-   marchand (c'est ce clic qui pourra générer une commission d'affiliation
-   une fois les programmes Awin / Effiliation / Amazon Partenaires actifs).
-   Pour l'instant ce sont des liens officiels directs, sans aucun lien
-   d'affiliation fabriqué. La source de vérification n'est pas affichée
+   marchand. Amazon Partenaires est actif (identifiant couponsmalins-21) :
+   les liens Amazon portent le tag affilié. Awin et Effiliation/Effinity
+   sont en examen ; les autres liens restent des liens officiels directs.
+   La source de vérification n'est pas affichée
    sur les cartes ; o.url ne sert qu'au lien « Révéler le code » des offres
    sans code affiché (et de repli si l'enseigne n'a pas d'URL officielle). */
 var MERCHANT_URLS={
- "Amazon":"https://www.amazon.fr/",
+ "Amazon":"https://www.amazon.fr/?tag=couponsmalins-21",
  "AliExpress":"https://fr.aliexpress.com/",
  "Temu":"https://www.temu.com/",
  "Shein":"https://fr.shein.com/",
