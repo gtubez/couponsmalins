@@ -101,7 +101,12 @@ h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,5.4vw,3.3re
   line-height:1.08;margin:22px 0 10px;font-weight:800;letter-spacing:-.01em;max-width:17ch;
   position:relative;z-index:1}
 h1 .hl{color:var(--lime);font-style:italic}
-.hero .sub,.searchbar,.stats,.quicknav{position:relative;z-index:1}
+.hero .sub,.searchbar,.stats,.quicknav,#searchResults{position:relative;z-index:1}
+.searchbtn{border:0;border-radius:14px;padding:0 20px;background:var(--lime);color:var(--green-deep);font-weight:900;cursor:pointer;min-height:3rem;font-size:1rem}
+#searchResults{margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px}
+#searchResults[hidden]{display:none}
+#searchResults h2{margin:0 0 6px;font-size:1.25rem}
+#searchResults .grid{margin-top:12px}
 .hero p.sub{margin:0 0 20px;max-width:56ch;color:#e6f0dd;font-size:1.02rem}
 .searchbar{display:flex;gap:10px;flex-wrap:wrap;max-width:720px}
 .searchbar .field{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:#fff;
@@ -364,10 +369,16 @@ footer p{max-width:75ch}
     <span class="countdown" id="xmasCountdown">Bientôt Noël 🎄</span>
     <a href="#noel">Voir les idées cadeaux ↓</a>
   </div>
-  <div class="searchbar">
-    <label class="field"><input id="search" type="search" placeholder="Chercher une enseigne : Monoprix, Zooplus, Norauto, Booking…" aria-label="Chercher une enseigne"></label>
+  <form class="searchbar" id="searchForm" role="search">
+    <label class="field"><input id="search" type="search" placeholder="Chercher une enseigne : Amazon, Leclerc, Monoprix…" aria-label="Chercher une enseigne"></label>
+    <button class="searchbtn" id="searchBtn" type="submit">Rechercher</button>
     <select id="catSelect" aria-label="Choisir une catégorie"></select>
-  </div>
+  </form>
+  <section id="searchResults" hidden aria-live="polite" aria-labelledby="searchResultsTitle">
+    <h2 id="searchResultsTitle">Résultats de la recherche</h2>
+    <p id="searchResultsCount"></p>
+    <div class="grid" id="searchGrid"></div>
+  </section>
   <div class="stats">
     <div class="stat"><b id="statOffers">–</b><span>offres vérifiées en cours</span></div>
     <div class="stat"><b id="statCodes">–</b><span>codes à copier</span></div>
@@ -1815,12 +1826,14 @@ function adCard(){
     +'<small>Dans la liste des coupons, après quelques cartes. Aucune publicité active pour l\'instant.</small>'
     +'<span class="adformat">Format responsive · carte</span></div>';
 }
+function norm(t){return (t||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function matches(o){
   if(state.cat!=="Toutes"&&o.cat!==state.cat) return false;
   if(state.onlyCodes&&!o.code) return false;
   if(state.q){
-    var hay=(o.shop+" "+o.cat+" "+o.title+" "+(o.code||"")).toLowerCase();
-    if(hay.indexOf(state.q.toLowerCase())===-1) return false;
+    var hay=norm(o.shop+" "+o.cat+" "+o.title+" "+(o.cond||"")+" "+(o.code||"")+" "+(o.type||""));
+    var terms=norm(state.q).split(" ").filter(Boolean);
+    for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])===-1) return false; }
   }
   return true;
 }
@@ -1842,6 +1855,16 @@ function render(){
   $("empty").hidden=list.length>0;
   $("count").textContent=list.length+" offre"+(list.length>1?"s":"")+" affichée"+(list.length>1?"s":"");
   bindCopy($("grid"));
+  var box=$("searchResults");
+  if(state.q){
+    box.hidden=false;
+    $("searchResultsTitle").textContent="Résultats pour \u00ab "+state.q+" \u00bb";
+    $("searchResultsCount").textContent=list.length
+      ? list.length+" offre"+(list.length>1?"s":"")+" trouvée"+(list.length>1?"s":"")+" pour \u00ab "+state.q+" \u00bb."
+      : "Aucun coupon trouvé pour \u00ab "+state.q+" \u00bb. Vérifie l'orthographe ou essaie une autre enseigne : les codes sont revérifiés trois fois par jour.";
+    $("searchGrid").innerHTML=list.map(cardHTML).join("");
+    bindCopy($("searchGrid"));
+  } else { box.hidden=true; $("searchGrid").innerHTML=""; }
 }
 function bindCopy(root){
   root.querySelectorAll(".codebtn").forEach(function(btn){
@@ -1934,6 +1957,7 @@ $("filters").addEventListener("click",function(e){
 });
 $("catSelect").addEventListener("change",function(){setCat(this.value)});
 $("search").addEventListener("input",function(){state.q=this.value.trim();render()});
+$("searchForm").addEventListener("submit",function(e){e.preventDefault();state.q=$("search").value.trim();if(state.q){state.cat="Toutes";$("catSelect").value="Toutes";document.querySelectorAll("#filters .chip").forEach(function(ch){ch.setAttribute("aria-pressed",String(ch.getAttribute("data-cat")==="Toutes"))});}render();$("searchResults").scrollIntoView({behavior:"smooth",block:"start"});});
 $("onlyCodes").addEventListener("change",function(){state.onlyCodes=this.checked;render()});
 $("sort").addEventListener("change",function(){state.sort=this.value;render()});
 
@@ -1954,7 +1978,7 @@ $("directory").addEventListener("click",function(e){
   var b=e.target.closest("button[data-shop]"); if(!b) return;
   var name=b.getAttribute("data-shop");
   $("search").value=name; state.q=name; setCat("Toutes");
-  document.getElementById("tous").scrollIntoView({behavior:"smooth"});
+  $("searchResults").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 /* Bons plans relevés le 19/12/2026, revérifiés à 19 h 10 (Steam : 14 h 05) — prix + source vérifiés, aucun prix inventé */
