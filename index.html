@@ -202,10 +202,15 @@ section>h2::before{content:"✦ ";color:var(--orange)}
 .codebtn .copy{font-family:"Archivo",sans-serif;font-size:.75rem;font-weight:800;
   background:var(--green);color:#fff;border-radius:6px;padding:3px 8px}
 .codebtn.copied{border-style:solid;background:var(--ticket)}
-.dealbtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--orange);color:#fff;
-  font-weight:800;text-decoration:none;border-radius:10px;padding:11px 16px;min-height:2.8rem;width:100%;line-height:1.25}
-.dealbtn:focus-visible,.codebtn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.dealbtn:hover{filter:brightness(1.07)}
+.dealbtn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  background:linear-gradient(135deg,#ff7a1a,#e63b12);color:#fff;font-size:1.08rem;font-weight:900;letter-spacing:.01em;
+  text-decoration:none;border:2px solid #b92c08;border-radius:14px;padding:16px 18px;min-height:3.7rem;width:100%;line-height:1.25;
+  box-shadow:0 6px 0 #9c2406,0 12px 22px rgba(230,59,18,.35);transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+.dealbtn .go-arrow{font-size:1.35rem;line-height:1}
+.dealbtn:focus-visible,.codebtn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.dealbtn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 0 #9c2406,0 16px 26px rgba(230,59,18,.4)}
+.dealbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #9c2406,0 6px 14px rgba(230,59,18,.3)}
+@media (max-width:480px){.dealbtn{font-size:1.02rem;padding:15px 12px;min-height:3.6rem}}
 .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;
   padding:28px;text-align:center;color:var(--muted)}
 .empty b{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:6px}
@@ -527,7 +532,7 @@ footer p{max-width:75ch}
     <h2 id="comment">Comment ça marche</h2>
     <div class="how">
       <article><div class="num">1</div><h3>Copie le code, puis clique sur le bouton</h3>
-        <p>Un clic sur le code le copie, puis le bouton « Utiliser ce coupon chez… » juste en dessous t'envoie sur le site officiel du marchand, dans un nouvel onglet. Pour les offres sans code, le bouton « Aller sur le site de… » fait la même chose. Quand le code n'est pas affiché sur la carte, le lien « Révéler le code » permet de l'obtenir.</p></article>
+        <p>Un clic sur le code le copie, puis le gros bouton orange « Aller chez [enseigne] et profiter du code » juste en dessous t'envoie sur le site officiel du vendeur, dans un nouvel onglet. Pour les offres sans code, le bouton « Aller chez [enseigne] et profiter de l'offre » fait la même chose. Quand le code n'est pas affiché sur la carte, le lien « Révéler le code » permet de l'obtenir.</p></article>
       <article><div class="num">2</div><h3>Colle-le au paiement</h3>
         <p>Sur le site de l'enseigne, dans le champ « code promo » du panier ou du paiement. Sur Temu et Shein, le code se colle dans la barre de recherche de l'application.</p></article>
       <article><div class="num">3</div><h3>Vérifie la remise</h3>
@@ -1801,8 +1806,8 @@ function cardHTML(o){
       +esc(o.code)+'<span class="copy">Copier</span></button>';
   }
   action+='<a class="dealbtn" href="'+esc(merchantUrl(o))+'" target="_blank" rel="noopener noreferrer sponsored"'
-    +' aria-label="'+(o.code?"Utiliser ce coupon chez ":"Aller sur le site de ")+esc(o.shop)+' (site officiel, nouvel onglet)">'
-    +(o.code?"Utiliser ce coupon chez ":"Aller sur le site de ")+esc(o.shop)+' ↗</a>';
+    +' aria-label="'+(o.code?"Aller chez ":"Aller chez ")+esc(o.shop)+(o.code?" et profiter du code":" et profiter de l\'offre")+' (site officiel du vendeur, nouvel onglet)">'
+    +'<span aria-hidden="true">👉</span><span>'+(o.code?"Aller chez ":"Aller chez ")+esc(o.shop)+(o.code?" et profiter du code":" et profiter de l\'offre")+'</span><span class="go-arrow" aria-hidden="true">➜</span></a>';
   return '<article class="card'+(soon?' hot':'')+(expired?' expired':'')+'">'
     +'<div class="stub"><span class="remise">'+esc(o.remise)+'</span><span class="type">'+esc(o.type)+'</span></div>'
     +'<div class="body">'
