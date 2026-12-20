@@ -1191,7 +1191,7 @@ var OFFERS = [
  {shop:"Air France",cat:"Voyage",remise:"Miles",type:"Fidélité",title:"Flying Blue : Miles sur chaque vol",
   cond:"Air France/KLM/Transavia, hors taxes et frais : Explorer 4, Silver 6, Gold 7, Platinum 8, Ultimate 9 Miles/€",
   code:null,exp:null,checked:"19 déc. 2026",isNew:true,
-  src:"Air France (site officiel)",url:"https://wwws.airfrance.fr/information/flyingblue/gagnez-des-miles"},
+  src:"Air France (site officiel)",url:"https://www.airfrance.fr//information/flyingblue/gagnez-des-miles"},
  {shop:"Europcar",cat:"Voyage",remise:"-10 %",type:"Fidélité",title:"Privilege gratuit : -10 % toute l'année",
   cond:"1 € = 1 point, 100 points de bienvenue, récompenses dès 300 points, jusqu'à -15 % hôtels Accor",
   code:null,exp:null,checked:"19 déc. 2026",isNew:true,
@@ -1704,7 +1704,7 @@ var MERCHANT_URLS={
  "Booking.com":"https://www.booking.com/",
  "SNCF Connect":"https://www.sncf-connect.com/",
  "Poulpeo":"https://www.poulpeo.com/",
- "Air France":"https://wwws.airfrance.fr",
+ "Air France":"https://www.airfrance.fr/",
  "Alltricks":"https://www.alltricks.fr",
  "Animalis":"https://www.animalis.com",
  "Apple Éducation":"https://www.apple.com/fr",
@@ -2169,23 +2169,22 @@ renderDeals();
 render();
 </script>
 <script>
-/* Mobile : ouvrir l'application de l'enseigne quand elle est installée.
-   Les boutons pointent vers l'URL https officielle du vendeur (lien universel
-   iOS / App Link Android déclaré par l'enseigne). Sur mobile, on navigue dans
-   le même onglet pour laisser le téléphone proposer/ouvrir l'app ; si l'app
-   n'est pas installée, le site mobile du vendeur s'ouvre automatiquement.
-   Les paramètres d'affiliation (ex. Amazon tag=couponsmalins-21) sont conservés
-   tels quels dans l'URL. Sur ordinateur, rien ne change (nouvel onglet). */
+/* Mobile : lien natif vers l'URL https officielle du vendeur.
+   On retire seulement target=_blank sur mobile pour laisser Android/iOS
+   ouvrir l'application de l'enseigne si elle est installée (lien universel),
+   sinon le site mobile. Aucun preventDefault : le clic reste natif. */
 (function(){
   var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||
     (window.matchMedia&&window.matchMedia("(pointer:coarse)").matches&&window.innerWidth<=900);
   if(!isMobile) return;
-  document.addEventListener("click",function(e){
-    var a=e.target.closest?e.target.closest("a.dealbtn, .go a"):null;
-    if(!a||!a.href||a.href.indexOf("https://")!==0) return;
-    e.preventDefault();
-    window.location.href=a.href;
-  },true);
+  function fix(root){
+    (root.querySelectorAll?root.querySelectorAll("a.dealbtn"):[]).forEach(function(a){a.removeAttribute("target")});
+  }
+  fix(document);
+  if(window.MutationObserver){
+    new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)fix(n)})})})
+      .observe(document.body,{childList:true,subtree:true});
+  }
 })();
 </script>
 </body>
