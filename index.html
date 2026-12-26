@@ -2488,7 +2488,7 @@ $("newGrid").innerHTML=newOffers.map(cardHTML).join("");
 bindCopy($("newGrid"));
 
 /* Idées cadeaux de Noël : sélection parmi les offres vérifiées ci-dessus, rien d'ajouté */
-var GIFT_PICKS=["Noël Cdiscount","Promo Noël Darty","Sélection de Noël ManoMano",
+var GIFT_PICKS=["-50 % sur tout Noël chez Gifi","Promo Noël Darty","Sélection de Noël ManoMano",
   "parfums, coffrets","Cabas surprise","Carte cadeau Decathlon"];
 var giftOffers=GIFT_PICKS.map(function(pick){
   return OFFERS.filter(function(o){return o.title.indexOf(pick)>-1})[0];
